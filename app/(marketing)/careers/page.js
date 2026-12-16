@@ -25,7 +25,7 @@ export default async function CareersPage() {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-silver">
             <span className="h-2 w-2 rounded-full bg-crimson shadow-[0_0_8px_#ef4444]" />
-            Careers · Naroda, Ahmedabad
+            Careers · Ahmedabad
           </div>
           <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-5xl lg:text-6xl">
             Build industrial air

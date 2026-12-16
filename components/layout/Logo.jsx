@@ -1,38 +1,33 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
+import { cn } from "@/lib/utils";
 
-export default function Logo({ light = false }) {
+export default function Logo({ light = false, href = "/", className = "" }) {
+  const src = light ? "/logo-dark.png" : "/logo.jpg";
+
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label={siteConfig.name}>
-      <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-carbon shadow-inner transition duration-300 group-hover:border-crimson/60 group-hover:shadow-[0_0_18px_-4px_rgba(239,68,68,0.55)]">
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-crimson/10 opacity-70 transition group-hover:opacity-100" />
-        <svg viewBox="0 0 48 48" className="relative h-7 w-7 transition-transform duration-300 group-hover:scale-105" aria-hidden>
-          <path
-            d="M12 30c4-10 8-16 12-16s8 6 12 16"
-            stroke="#EF4444"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle cx="24" cy="30" r="3" fill="#E2E8F0" />
-          <path d="M16 34h16" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-lg font-semibold tracking-tight transition-colors ${
-            light ? "text-white" : "text-ink"
-          } group-hover:text-crimson`}
-        >
-          {siteConfig.name}
-        </span>
-        <span
-          className={`mt-0.5 hidden text-[10px] font-medium uppercase tracking-[0.2em] sm:inline ${
-            light ? "text-silver/80" : "text-muted"
-          }`}
-        >
-          Compressors
-        </span>
+    <Link
+      href={href}
+      className={cn("group inline-flex items-center", className)}
+      aria-label={siteConfig.name}
+    >
+      <span
+        className={cn(
+          "inline-flex items-center justify-center overflow-hidden rounded-xl px-2.5 py-1 transition duration-300",
+          light
+            ? "bg-white shadow-sm ring-1 ring-white/20 group-hover:ring-crimson/60 group-hover:shadow-[0_0_18px_-4px_rgba(239,68,68,0.5)]"
+            : "bg-white ring-1 ring-slate-200 group-hover:ring-crimson/40"
+        )}
+      >
+        <Image
+          src={src}
+          alt="Airmake — Compress your worries with us"
+          width={180}
+          height={124}
+          priority
+          className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-9"
+        />
       </span>
     </Link>
   );

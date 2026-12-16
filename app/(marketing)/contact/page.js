@@ -26,7 +26,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata = {
   title: "Contact Us — Air Compressor Quote Ahmedabad",
   description:
-    "Contact Airmake in Naroda, Ahmedabad for sales quotes, technical support, and spare parts. Call 82000 08502 or email sales@airmake.in.",
+    "Contact Airmake in Ahmedabad for sales quotes, technical support, and spare parts. Call 82000 08502 or email sales@airmake.in.",
   alternates: { canonical: "/contact" },
 };
 
@@ -68,7 +68,7 @@ export default async function ContactPage({ searchParams }) {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-silver">
             <span className="h-2 w-2 rounded-full bg-crimson shadow-[0_0_8px_#ef4444]" />
-            Contact Airmake · Naroda, Ahmedabad
+            Contact Airmake · Ahmedabad
           </div>
           <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-5xl lg:text-6xl">
             Talk to our engineering
@@ -78,7 +78,7 @@ export default async function ContactPage({ searchParams }) {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-silver md:text-lg">
             Sales quotes, CFM sizing guidance, AMC inquiries, and genuine spare parts from our
-            Naroda head office.
+            Ahmedabad head office.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -209,7 +209,7 @@ export default async function ContactPage({ searchParams }) {
                   <div>
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-silver">
                       <span className="h-2 w-2 animate-pulse rounded-full bg-crimson" />
-                      Naroda Industrial Zone
+                      Ahmedabad HQ
                     </span>
                     <h3 className="mt-3 font-display text-lg font-semibold text-white">
                       Visit Airmake HQ

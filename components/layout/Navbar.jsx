@@ -96,7 +96,7 @@ export default function Navbar({ categories = [] }) {
     >
       <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 lg:px-6">
         <div className="min-w-0 shrink" onClick={closeAll}>
-          <Logo light />
+          <Logo />
         </div>
 
         {/* Desktop nav */}

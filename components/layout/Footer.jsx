@@ -63,7 +63,7 @@ export default function Footer({ categories = [] }) {
             <Logo light />
             <p className="max-w-sm text-xs leading-relaxed text-silver/80">
               {siteConfig.tagline}. Industrial air compressors manufactured and supported from
-              Naroda, Ahmedabad since {siteConfig.foundedYear}.
+              Ahmedabad since {siteConfig.foundedYear}.
             </p>
 
             <div className="flex flex-wrap gap-1.5">

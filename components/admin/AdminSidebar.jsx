@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
+import Logo from "@/components/layout/Logo";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -47,24 +48,10 @@ export default function AdminSidebar() {
     <div className="flex h-full flex-col bg-carbon text-silver">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-carbon-soft">
-            <svg viewBox="0 0 48 48" className="h-6 w-6" aria-hidden>
-              <path
-                d="M12 30c4-10 8-16 12-16s8 6 12 16"
-                stroke="#EF4444"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                fill="none"
-              />
-              <circle cx="24" cy="30" r="3" fill="#E2E8F0" />
-            </svg>
-          </span>
-          <div>
-            <p className="font-display text-base font-semibold leading-none text-white">Airmake</p>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-crimson">
-              Admin Console
-            </p>
-          </div>
+          <Logo light href="/admin" />
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-crimson">
+            Admin
+          </p>
         </div>
         {onNavigate ? (
           <button

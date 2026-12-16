@@ -21,7 +21,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata = {
   title: "About Us — Air Compressor Manufacturer Ahmedabad",
   description:
-    "Airmake was founded in 2023 in Naroda, Ahmedabad. Learn our story, milestones, quality standards, and industrial reach across Gujarat and India.",
+    "Airmake was founded in 2023 in Ahmedabad. Learn our story, milestones, quality standards, and industrial reach across Gujarat and India.",
   alternates: { canonical: "/about" },
 };
 
@@ -64,7 +64,7 @@ const standardDetails = {
 const footprint = [
   {
     title: "Ahmedabad HQ",
-    detail: "Naroda–Dehgam Road operations, assembly & application engineering support.",
+    detail: "Ahmedabad operations, assembly & application engineering support.",
     badge: "Head Office",
     icon: MapPin,
   },
@@ -148,7 +148,7 @@ export default function AboutPage() {
       <PageSection padding="xl">
         <SectionHeading
           eyebrow="Company story"
-          title="Industrial focus from Naroda–Dehgam Road"
+          title="Industrial focus from Ahmedabad"
           description="Airmake started in 2023 to deliver high-uptime air compressor packages with local application engineering for Gujarat’s manufacturing hubs and pan-India customers."
         />
         <div className="grid gap-5 md:grid-cols-3">

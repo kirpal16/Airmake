@@ -68,7 +68,7 @@ export default function HeroSection({ foundedYear, metrics = [] }) {
               className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-silver backdrop-blur"
             >
               <span className="h-2 w-2 rounded-full bg-crimson shadow-[0_0_10px_#ef4444]" />
-              <span>Since {foundedYear} · Naroda, Ahmedabad · ISO 9001:2015</span>
+              <span>Since {foundedYear} · Ahmedabad · ISO 9001:2015</span>
             </motion.div>
 
             <motion.h1

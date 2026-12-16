@@ -1,5 +1,6 @@
 -- Airmake — Supabase schema (PostgreSQL + RLS + Storage + Seed)
--- Run in Supabase SQL Editor after creating the project.
+-- Fresh project: run this once.
+-- Existing project: do not re-run this file; use the patch SQL files instead.
 
 create extension if not exists "pgcrypto";
 
@@ -263,10 +264,12 @@ alter table public.dealer_applications enable row level security;
 alter table public.service_requests enable row level security;
 
 -- Public read active taxonomy + products + jobs + dealers
+drop policy if exists "Public read active categories" on public.categories;
 create policy "Public read active categories"
   on public.categories for select
   using (is_active = true);
 
+drop policy if exists "Public read active subcategories" on public.subcategories;
 create policy "Public read active subcategories"
   on public.subcategories for select
   using (
@@ -277,6 +280,7 @@ create policy "Public read active subcategories"
     )
   );
 
+drop policy if exists "Public read active products" on public.products;
 create policy "Public read active products"
   on public.products for select
   using (
@@ -287,72 +291,87 @@ create policy "Public read active products"
     )
   );
 
+drop policy if exists "Public read active jobs" on public.job_postings;
 create policy "Public read active jobs"
   on public.job_postings for select
   using (is_active = true);
 
+drop policy if exists "Public read active dealers" on public.dealers;
 create policy "Public read active dealers"
   on public.dealers for select
   using (is_active = true);
 
 -- Public inserts
+drop policy if exists "Public insert contact" on public.contact_inquiries;
 create policy "Public insert contact"
   on public.contact_inquiries for insert
   with check (true);
 
+drop policy if exists "Public insert career applications" on public.career_applications;
 create policy "Public insert career applications"
   on public.career_applications for insert
   with check (true);
 
+drop policy if exists "Public insert dealer applications" on public.dealer_applications;
 create policy "Public insert dealer applications"
   on public.dealer_applications for insert
   with check (true);
 
+drop policy if exists "Public insert service requests" on public.service_requests;
 create policy "Public insert service requests"
   on public.service_requests for insert
   with check (true);
 
 -- Authenticated admin full access
+drop policy if exists "Admin all categories" on public.categories;
 create policy "Admin all categories"
   on public.categories for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all subcategories" on public.subcategories;
 create policy "Admin all subcategories"
   on public.subcategories for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all products" on public.products;
 create policy "Admin all products"
   on public.products for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all contacts" on public.contact_inquiries;
 create policy "Admin all contacts"
   on public.contact_inquiries for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all jobs" on public.job_postings;
 create policy "Admin all jobs"
   on public.job_postings for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all career applications" on public.career_applications;
 create policy "Admin all career applications"
   on public.career_applications for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all dealers" on public.dealers;
 create policy "Admin all dealers"
   on public.dealers for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all dealer applications" on public.dealer_applications;
 create policy "Admin all dealer applications"
   on public.dealer_applications for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin all service requests" on public.service_requests;
 create policy "Admin all service requests"
   on public.service_requests for all
   using (auth.role() = 'authenticated')
@@ -369,48 +388,59 @@ values
 on conflict (id) do nothing;
 
 -- product-media
+drop policy if exists "Public read product-media" on storage.objects;
 create policy "Public read product-media"
   on storage.objects for select
   using (bucket_id = 'product-media');
 
+drop policy if exists "Admin insert product-media" on storage.objects;
 create policy "Admin insert product-media"
   on storage.objects for insert
   with check (bucket_id = 'product-media' and auth.role() = 'authenticated');
 
+drop policy if exists "Admin update product-media" on storage.objects;
 create policy "Admin update product-media"
   on storage.objects for update
   using (bucket_id = 'product-media' and auth.role() = 'authenticated');
 
+drop policy if exists "Admin delete product-media" on storage.objects;
 create policy "Admin delete product-media"
   on storage.objects for delete
   using (bucket_id = 'product-media' and auth.role() = 'authenticated');
 
 -- datasheets
+drop policy if exists "Public read datasheets" on storage.objects;
 create policy "Public read datasheets"
   on storage.objects for select
   using (bucket_id = 'datasheets');
 
+drop policy if exists "Admin insert datasheets" on storage.objects;
 create policy "Admin insert datasheets"
   on storage.objects for insert
   with check (bucket_id = 'datasheets' and auth.role() = 'authenticated');
 
+drop policy if exists "Admin update datasheets" on storage.objects;
 create policy "Admin update datasheets"
   on storage.objects for update
   using (bucket_id = 'datasheets' and auth.role() = 'authenticated');
 
+drop policy if exists "Admin delete datasheets" on storage.objects;
 create policy "Admin delete datasheets"
   on storage.objects for delete
   using (bucket_id = 'datasheets' and auth.role() = 'authenticated');
 
 -- resumes (private)
+drop policy if exists "Public insert resumes" on storage.objects;
 create policy "Public insert resumes"
   on storage.objects for insert
   with check (bucket_id = 'resumes');
 
+drop policy if exists "Admin select resumes" on storage.objects;
 create policy "Admin select resumes"
   on storage.objects for select
   using (bucket_id = 'resumes' and auth.role() = 'authenticated');
 
+drop policy if exists "Admin delete resumes" on storage.objects;
 create policy "Admin delete resumes"
   on storage.objects for delete
   using (bucket_id = 'resumes' and auth.role() = 'authenticated');
@@ -423,6 +453,10 @@ declare
   c1 uuid; c2 uuid; c3 uuid; c4 uuid; c5 uuid; c6 uuid;
   s_vsd uuid; s_fixed uuid; s_two uuid; s_ofscrew uuid; s_booster uuid; s_ref uuid; s_lube uuid;
 begin
+  if exists (select 1 from public.categories limit 1) then
+    return;
+  end if;
+
   insert into public.categories (id, name, slug, description, meta_title, meta_description, seo_keywords, sort_order)
   values
     (gen_random_uuid(), 'Rotary Screw Compressors', 'rotary-screw-compressors',
@@ -437,7 +471,7 @@ begin
     (gen_random_uuid(), 'Reciprocating / Piston Compressors', 'reciprocating-piston-compressors',
      'Robust reciprocating piston air compressors for workshops, garages, and intermittent industrial applications across Ahmedabad and Gujarat.',
      'Reciprocating Piston Air Compressors Ahmedabad | Airmake',
-     'Single and two-stage piston air compressors from Airmake, Naroda Ahmedabad.',
+     'Single and two-stage piston air compressors from Airmake, Ahmedabad.',
      'reciprocating air compressor Ahmedabad, piston compressor Gujarat', 2)
   returning id into c2;
 
@@ -464,7 +498,7 @@ begin
     (gen_random_uuid(), 'Air Dryers & Line Filters', 'air-dryers-line-filters',
      'Refrigerated and desiccant dryers, line filters, and air receivers for dry, clean compressed air systems in Ahmedabad plants.',
      'Air Dryers & Line Filters Ahmedabad | Airmake',
-     'Industrial air dryers and line filters from Airmake Naroda, Ahmedabad.',
+     'Industrial air dryers and line filters from Airmake Ahmedabad.',
      'air dryer Ahmedabad, refrigerated air dryer Gujarat, line filter India', 5)
   returning id into c5;
 
@@ -521,7 +555,7 @@ begin
 
   insert into public.subcategories (id, category_id, name, slug, description, meta_title, meta_description, sort_order)
   values
-    (gen_random_uuid(), c5, 'Refrigerated Dryer', 'refrigerated-dryer', 'Refrigerated dryers for general plant air.', 'Refrigerated Air Dryer Ahmedabad | Airmake', 'Industrial refrigerated air dryers from Airmake Naroda.', 1)
+    (gen_random_uuid(), c5, 'Refrigerated Dryer', 'refrigerated-dryer', 'Refrigerated dryers for general plant air.', 'Refrigerated Air Dryer Ahmedabad | Airmake', 'Industrial refrigerated air dryers from Airmake Ahmedabad.', 1)
   returning id into s_ref;
 
   insert into public.subcategories (category_id, name, slug, description, meta_title, meta_description, sort_order) values
@@ -580,7 +614,7 @@ begin
     array['Two-stage compression','Cast iron pump','Tank mounted'],
     false, true,
     'AM-Piston TS 7.5 | Two Stage Compressor Ahmedabad | Airmake',
-    'Two-stage piston air compressor from Airmake Naroda Ahmedabad.',
+    'Two-stage piston air compressor from Airmake Ahmedabad.',
     'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1200&q=80'
   ),
   (
@@ -666,17 +700,27 @@ values
   'Production Supervisor',
   'production-supervisor',
   'Manufacturing',
-  'Naroda, Ahmedabad',
+  'Ahmedabad',
   'Full-time',
   '3–7 years',
   'Supervise assembly and testing of compressor packages at our Ahmedabad facility. Uphold quality and ISO process discipline.',
   array['Experience in capital equipment assembly','Team leadership','Quality documentation familiarity'],
   true
-);
+)
+on conflict (slug) do update
+set
+  location = excluded.location,
+  description = excluded.description;
 
 insert into public.dealers (company_name, contact_person, email, phone, city, state, country, pincode, address, services, is_active)
-values
-('Gujarat Pneumatics Traders', 'R. Patel', 'gujarat.pneumatics@example.com', '9876500001', 'Ahmedabad', 'Gujarat', 'India', '380015', 'Vatva GIDC, Ahmedabad', array['Sales','Spares','Service'], true),
-('Saurashtra Air Systems', 'K. Mehta', 'saurashtra.air@example.com', '9876500002', 'Rajkot', 'Gujarat', 'India', '360002', 'Metoda GIDC, Rajkot', array['Sales','Service'], true),
-('West India Compressors', 'A. Shah', 'westindia@example.com', '9876500003', 'Surat', 'Gujarat', 'India', '395003', 'Sachin GIDC, Surat', array['Sales','Spares'], true),
-('North Gujarat Industrial Supply', 'M. Joshi', 'ngis@example.com', '9876500004', 'Mehsana', 'Gujarat', 'India', '384002', 'GIDC Mehsana', array['Sales','Spares','Service'], true);
+select v.company_name, v.contact_person, v.email, v.phone, v.city, v.state, v.country, v.pincode, v.address, v.services, v.is_active
+from (
+  values
+    ('Gujarat Pneumatics Traders', 'R. Patel', 'gujarat.pneumatics@example.com', '9876500001', 'Ahmedabad', 'Gujarat', 'India', '380015', 'Vatva GIDC, Ahmedabad', array['Sales','Spares','Service'], true),
+    ('Saurashtra Air Systems', 'K. Mehta', 'saurashtra.air@example.com', '9876500002', 'Rajkot', 'Gujarat', 'India', '360002', 'Metoda GIDC, Rajkot', array['Sales','Service'], true),
+    ('West India Compressors', 'A. Shah', 'westindia@example.com', '9876500003', 'Surat', 'Gujarat', 'India', '395003', 'Sachin GIDC, Surat', array['Sales','Spares'], true),
+    ('North Gujarat Industrial Supply', 'M. Joshi', 'ngis@example.com', '9876500004', 'Mehsana', 'Gujarat', 'India', '384002', 'GIDC Mehsana', array['Sales','Spares','Service'], true)
+) as v(company_name, contact_person, email, phone, city, state, country, pincode, address, services, is_active)
+where not exists (
+  select 1 from public.dealers d where d.company_name = v.company_name
+);
