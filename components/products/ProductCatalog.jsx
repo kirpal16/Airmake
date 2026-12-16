@@ -257,60 +257,68 @@ export default function ProductCatalog({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
-        <div className="grid flex-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-          <SearchInput
-            placeholder="Search model, HP, CFM…"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            aria-label="Search products"
-          />
-          <div className="grid grid-cols-2 gap-2">
-            <Field label="HP from" className="!mb-0">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-12">
+          <Field label="Search" className="sm:col-span-2 lg:col-span-4">
+            <SearchInput
+              placeholder="Search model, HP, CFM…"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Search products"
+            />
+          </Field>
+
+          <Field label="HP Range" className="lg:col-span-3">
+            <div className="grid grid-cols-2 gap-2">
               <Input
                 type="number"
                 min="0"
-                placeholder="Min"
+                placeholder="Min HP"
                 value={hpMin}
                 onChange={(e) => setHpMin(e.target.value)}
                 aria-label="Minimum HP"
               />
-            </Field>
-            <Field label="HP to" className="!mb-0">
               <Input
                 type="number"
                 min="0"
-                placeholder="Max"
+                placeholder="Max HP"
                 value={hpMax}
                 onChange={(e) => setHpMax(e.target.value)}
                 aria-label="Maximum HP"
               />
-            </Field>
-          </div>
-          <Select
-            value={oilFree}
-            onChange={(e) => setOilFree(e.target.value)}
-            aria-label="Filter by lubrication"
-          >
-            <option value="all">All lubrication types</option>
-            <option value="yes">Oil-free only</option>
-            <option value="no">Oil-lubricated only</option>
-          </Select>
-          <Select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            aria-label="Sort products"
-          >
-            <option value="featured">Sort: Featured first</option>
-            <option value="hp-asc">Sort: HP range</option>
-            <option value="name-asc">Sort: Name (A–Z)</option>
-          </Select>
+            </div>
+          </Field>
+
+          <Field label="Lubrication" className="lg:col-span-3">
+            <Select
+              value={oilFree}
+              onChange={(e) => setOilFree(e.target.value)}
+              aria-label="Filter by lubrication"
+            >
+              <option value="all">All lubrication types</option>
+              <option value="yes">Oil-free only</option>
+              <option value="no">Oil-lubricated only</option>
+            </Select>
+          </Field>
+
+          <Field label="Sort" className="lg:col-span-2">
+            <Select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort products"
+            >
+              <option value="featured">Featured first</option>
+              <option value="hp-asc">HP range</option>
+              <option value="name-asc">Name (A–Z)</option>
+            </Select>
+          </Field>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-4">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
           <div className="flex items-center gap-2 text-xs text-muted">
             <SlidersHorizontal className="h-3.5 w-3.5 text-crimson" />
             <span>
+              Showing{" "}
               <span className="font-display font-semibold text-ink">{filtered.length}</span>{" "}
               {filtered.length === 1 ? "model" : "models"}
             </span>

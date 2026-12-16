@@ -56,14 +56,6 @@ export default function Navbar({ categories = [] }) {
   }, []);
 
   useEffect(() => {
-    setOpen(false);
-    setMegaOpen(false);
-    setCompanyOpen(false);
-    setMobileProducts(false);
-    setMobileCompany(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!open) return undefined;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
