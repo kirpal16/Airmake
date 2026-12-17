@@ -7,14 +7,16 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
+import MaintenanceToggle from "@/components/admin/MaintenanceToggle";
 import AdminPageHeader from "@/components/ui/AdminPageHeader";
 import AlertBanner from "@/components/ui/AlertBanner";
 import StatCard from "@/components/ui/StatCard";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { getAdminStats } from "@/lib/adminData";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export default async function AdminOverviewPage() {
-  const stats = await getAdminStats();
+  const [stats, settings] = await Promise.all([getAdminStats(), getSiteSettings()]);
 
   const cards = [
     ["Contact leads", stats.contacts, "/admin/contacts", MessageSquare],
@@ -39,6 +41,13 @@ export default async function AdminOverviewPage() {
           live KPIs.
         </AlertBanner>
       ) : null}
+      <div className="mt-6">
+        <MaintenanceToggle
+          initialEnabled={settings.maintenance_mode}
+          disabled={stats.demo}
+          missingTable={Boolean(settings.missing)}
+        />
+      </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map(([label, value, href, Icon]) => (
           <StatCard key={label} label={label} value={value} href={href} icon={Icon} />

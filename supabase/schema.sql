@@ -222,6 +222,19 @@ create table if not exists public.service_requests (
 );
 
 -- ---------------------------------------------------------------------------
+-- Site settings (maintenance mode)
+-- ---------------------------------------------------------------------------
+create table if not exists public.site_settings (
+  id smallint primary key default 1 check (id = 1),
+  maintenance_mode boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+
+insert into public.site_settings (id, maintenance_mode)
+values (1, false)
+on conflict (id) do nothing;
+
+-- ---------------------------------------------------------------------------
 -- Table privileges (required in addition to RLS)
 -- ---------------------------------------------------------------------------
 grant usage on schema public to anon, authenticated, service_role;
@@ -231,6 +244,7 @@ grant select on table public.subcategories to anon, authenticated;
 grant select on table public.products to anon, authenticated;
 grant select on table public.job_postings to anon, authenticated;
 grant select on table public.dealers to anon, authenticated;
+grant select on table public.site_settings to anon, authenticated;
 
 grant insert on table public.contact_inquiries to anon, authenticated;
 grant insert on table public.career_applications to anon, authenticated;
@@ -246,6 +260,7 @@ grant select, insert, update, delete on table public.career_applications to auth
 grant select, insert, update, delete on table public.dealers to authenticated;
 grant select, insert, update, delete on table public.dealer_applications to authenticated;
 grant select, insert, update, delete on table public.service_requests to authenticated;
+grant select, update on table public.site_settings to authenticated;
 
 grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;
@@ -262,6 +277,7 @@ alter table public.career_applications enable row level security;
 alter table public.dealers enable row level security;
 alter table public.dealer_applications enable row level security;
 alter table public.service_requests enable row level security;
+alter table public.site_settings enable row level security;
 
 -- Public read active taxonomy + products + jobs + dealers
 drop policy if exists "Public read active categories" on public.categories;
@@ -300,6 +316,11 @@ drop policy if exists "Public read active dealers" on public.dealers;
 create policy "Public read active dealers"
   on public.dealers for select
   using (is_active = true);
+
+drop policy if exists "Public read site settings" on public.site_settings;
+create policy "Public read site settings"
+  on public.site_settings for select
+  using (true);
 
 -- Public inserts
 drop policy if exists "Public insert contact" on public.contact_inquiries;
@@ -374,6 +395,12 @@ create policy "Admin all dealer applications"
 drop policy if exists "Admin all service requests" on public.service_requests;
 create policy "Admin all service requests"
   on public.service_requests for all
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');
+
+drop policy if exists "Admin update site settings" on public.site_settings;
+create policy "Admin update site settings"
+  on public.site_settings for update
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 

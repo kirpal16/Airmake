@@ -3,7 +3,26 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
 import { cn } from "@/lib/utils";
 
-export default function Logo({ light = false, href = "/", className = "" }) {
+export default function Logo({ light = false, header = false, href = "/", className = "" }) {
+  if (header) {
+    return (
+      <Link
+        href={href}
+        className={cn("group inline-flex items-center", className)}
+        aria-label={siteConfig.name}
+      >
+        <Image
+          src="/logo-header.png"
+          alt="Airmake — Compress your worries with us"
+          width={2140}
+          height={390}
+          priority
+          className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-12"
+        />
+      </Link>
+    );
+  }
+
   const src = light ? "/logo-dark.png" : "/logo.jpg";
 
   return (

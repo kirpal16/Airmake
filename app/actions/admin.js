@@ -328,3 +328,18 @@ export async function adminUpdateServiceStatus(id, status) {
   revalidatePath("/admin/services");
   return { ok: true };
 }
+
+export async function adminSetMaintenanceMode(enabled) {
+  const supabase = await requireAdmin();
+  const maintenance_mode = Boolean(enabled);
+  const { error } = await supabase
+    .from("site_settings")
+    .update({ maintenance_mode, updated_at: new Date().toISOString() })
+    .eq("id", 1);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/");
+  revalidatePath("/admin");
+  revalidatePath("/maintenance");
+  revalidatePath("/", "layout");
+  return { ok: true, maintenance_mode };
+}
